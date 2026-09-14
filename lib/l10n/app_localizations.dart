@@ -293,6 +293,24 @@ abstract class AppLocalizations {
   /// **'Total Revenue'**
   String get total_revenue;
 
+  /// No description provided for @owner_income.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner Income'**
+  String get owner_income;
+
+  /// No description provided for @income_percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'Income Percentage'**
+  String get income_percentage;
+
+  /// No description provided for @joined_date.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined Date'**
+  String get joined_date;
+
   /// No description provided for @pending_payments.
   ///
   /// In en, this message translates to:
@@ -1054,6 +1072,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subscription Renewal Date'**
   String get subscription_renewal_date;
+
+  /// No description provided for @number_of_vehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of Vehicles'**
+  String get number_of_vehicles;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -10,19 +10,25 @@ import '../../../../l10n/app_localizations.dart';
 
 class MotorcycleCard extends StatelessWidget {
   const MotorcycleCard({
+    super.key,
     required this.motorcycle,
     this.representative,
+    this.income,
+    this.incomePercentage,
     required this.onEdit,
   });
 
   final MotorcycleModel motorcycle;
   final RepresentativeModel? representative;
+  final double? income;
+  final double? incomePercentage;
   final VoidCallback onEdit;
 
   @override
   Widget build(BuildContext context) {
+    final local = AppLocalizations.of(context)!;
     final subscriptionRenewalDate = DateFormat(
-      'EEEE M-d-yyyy',
+      'EEEE',
       Localizations.localeOf(context).languageCode,
     ).format(motorcycle.subscriptionRenewalDate.toDate());
 
@@ -67,8 +73,8 @@ class MotorcycleCard extends StatelessWidget {
                 ),
                 StatusChip(
                   status: representative == null
-                      ? AppLocalizations.of(context)!.available
-                      : AppLocalizations.of(context)!.rented,
+                      ? local.available
+                      : local.rented,
                 ),
                 IconButton(
                   tooltip: "Edit motorcycle",
@@ -86,32 +92,54 @@ class MotorcycleCard extends StatelessWidget {
             const SizedBox(height: 6),
             InfoRow(
               icon: Icons.person,
-              text: AppLocalizations.of(context)!.owner_name +
-                  ": ${motorcycle.ownerId}",
+              text: "${local.owner_name}: ${motorcycle.ownerId}",
             ),
             const SizedBox(height: 6),
             InfoRow(
               icon: Icons.calendar_today,
-              text: AppLocalizations.of(context)!.subscription_renewal_date +
-                  ": ${subscriptionRenewalDate}",
+              text: "${local.subscription_renewal_date}: $subscriptionRenewalDate",
             ),
             if (motorcycle.ownerPhone.isNotEmpty) ...[
               const SizedBox(height: 6),
               InfoRow(
                 icon: Icons.phone,
-                text: AppLocalizations.of(context)!.owner_phone +
-                    " ${motorcycle.ownerPhone}",
+                text: "${local.owner_phone}: ${motorcycle.ownerPhone}",
+              ),
+            ],
+            if (motorcycle.ownerNationalId.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              InfoRow(
+                icon: Icons.badge,
+                text: "${local.national_id}: ${motorcycle.ownerNationalId}",
+              ),
+            ],
+            if (income != null) ...[
+              const SizedBox(height: 6),
+              InfoRow(
+                icon: Icons.payments,
+                text: "${local.owner_income}: ${income!.toStringAsFixed(2)}",
+              ),
+            ],
+            if (incomePercentage != null) ...[
+              const SizedBox(height: 6),
+              InfoRow(
+                icon: Icons.percent,
+                text:
+                    "${local.income_percentage}: ${incomePercentage!.toStringAsFixed(1)}%",
               ),
             ],
             if (representative != null) ...[
               const SizedBox(height: 6),
+              InfoRow(
+                icon: Icons.badge,
+                text: "${local.representative}: ${representative!.name}",
+              ),
               const SizedBox(height: 6),
               InfoRow(
                 icon: Icons.phone,
-                text: AppLocalizations.of(context)!.representative_phone +
-                    "${representative!.phone}",
+                text:
+                    "${local.representative_phone}: ${representative!.phone}",
               ),
-              const SizedBox(height: 6),
             ],
           ],
         ),

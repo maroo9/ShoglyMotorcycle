@@ -7,14 +7,23 @@ import '../../../Core/routesMnager/RoutesManger.dart';
 import '../../../Models/UserModel (Operation Manager).dart';
 import '../../../Services/FirebaseServices.dart';
 
-class RegisterViewModel extends ChangeNotifier{
-  Future<void>Register({
+class RegisterViewModel extends ChangeNotifier {
+  static const String adminPasscode = "141216";
+
+  Future<void> Register({
     required BuildContext context,
     required String name,
     required String email,
     required String password,
     required String phone,
-  })async{
+    required String passcode,
+    String role = "operationManager",
+  }) async {
+    if (passcode.trim() != adminPasscode) {
+      UiUtils.showToastmassage("Invalid Admin Passcode!", Colors.red);
+      return;
+    }
+
     try {
       UiUtils.Showloading(context);
       UserCredential userCredential = await FirebaseServices.registers(
@@ -28,7 +37,7 @@ class RegisterViewModel extends ChangeNotifier{
           name: name,
           email: email,
           phone: phone,
-          role: "operationManager",
+          role: role,
           profileImage: null,
           createdAt: Timestamp.now(),
 

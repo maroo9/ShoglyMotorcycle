@@ -5,6 +5,7 @@ import '../../../../Core/ColorsManger/Colorsmanger.dart';
 import '../../../../Core/Widgets/Custom_Elvated button.dart';
 import '../../../../Core/routesMnager/RoutesManger.dart';
 import '../../../../Models/MotorcycleModel.dart';
+import '../../../../Models/PaymentModel.dart';
 import '../../../../Models/representativeModel.dart';
 import '../../../../Services/FirebaseServices.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -59,76 +60,152 @@ class _MotorcyclesState extends State<Motorcycles> {
       floatingActionButtonLocation: const RaisedEndFloatLocation(),
       body: Column(
         children: [
-          SizedBox(
-            height: 10,
-          ),
           Padding(
-            padding: const EdgeInsets.all(20),
-            child: TextField(
-              controller: viewModel.searchController,
-              onChanged: viewModel.updateSearch,
-              decoration: InputDecoration(
-                hintText: AppLocalizations.of(context)!.search_motorcycle_hint,
-                prefixIcon: const Icon(Icons.search),
-                filled: true,
-                fillColor: Colorsmanger.White,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide.none,
+            padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+            child: Column(
+              children: [
+                TextField(
+                  controller: viewModel.searchController,
+                  onChanged: viewModel.updateSearch,
+                  decoration: InputDecoration(
+                    hintText: AppLocalizations.of(context)!.search_motorcycle_hint,
+                    prefixIcon: const Icon(Icons.search),
+                    filled: true,
+                    fillColor: Colorsmanger.White,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
                 ),
-              ),
+                const SizedBox(height: 10),
+                StreamBuilder<List<MotorcycleModel>>(
+                  stream: viewModel.motorcyclesStream,
+                  builder: (context, mSnapshot) {
+                    final allMotors = mSnapshot.data ?? [];
+                    final validSelectedId = allMotors.any(
+                      (m) => m.id == viewModel.selectedMotorcycleIdFilter,
+                    )
+                        ? viewModel.selectedMotorcycleIdFilter
+                        : null;
+
+                    return Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: Colorsmanger.White,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: DropdownButtonHideUnderline(
+                        child: DropdownButton<String?>(
+                          value: validSelectedId,
+                          isExpanded: true,
+                          hint: const Row(
+                            children: [
+                              Icon(Icons.filter_list, color: Colorsmanger.darkblue),
+                              SizedBox(width: 8),
+                              Text("All Motorcycles"),
+                            ],
+                          ),
+                          items: [
+                            const DropdownMenuItem<String?>(
+                              value: null,
+                              child: Text("All Motorcycles"),
+                            ),
+                            ...allMotors.map((m) {
+                              return DropdownMenuItem<String?>(
+                                value: m.id,
+                                child: Text("${m.id} - ${m.name} (${m.licenseNumber})"),
+                              );
+                            }),
+                          ],
+                          onChanged: (id) => viewModel.selectMotorcycleIdFilter(id),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ],
             ),
           ),
+          const SizedBox(height: 10),
           Expanded(
-            child: StreamBuilder<List<RepresentativeModel>>(
-              stream: viewModel.representativesStream,
-              builder: (context, representativesSnapshot) {
-                return StreamBuilder<List<MotorcycleModel>>(
-                  stream: viewModel.motorcyclesStream,
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.waiting ||
-                        representativesSnapshot.connectionState ==
-                            ConnectionState.waiting) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
+            child: StreamBuilder<List<PaymentModel>>(
+              stream: viewModel.paymentsStream,
+              builder: (context, paymentsSnapshot) {
+                return StreamBuilder<List<RepresentativeModel>>(
+                  stream: viewModel.representativesStream,
+                  builder: (context, representativesSnapshot) {
+                    return StreamBuilder<List<MotorcycleModel>>(
+                      stream: viewModel.motorcyclesStream,
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState ==
+                                ConnectionState.waiting ||
+                            representativesSnapshot.connectionState ==
+                                ConnectionState.waiting ||
+                            paymentsSnapshot.connectionState ==
+                                ConnectionState.waiting) {
+                          return const Center(child: CircularProgressIndicator());
+                        }
 
-                    if (snapshot.hasError || representativesSnapshot.hasError) {
-                      return Center(
-                        child: Text(
-                          AppLocalizations.of(context)!.could_not_load_motorcycles,
-                        ),
-                      );
-                    }
+                        if (snapshot.hasError ||
+                            representativesSnapshot.hasError ||
+                            paymentsSnapshot.hasError) {
+                          return Center(
+                            child: Text(
+                              AppLocalizations.of(context)!
+                                  .could_not_load_motorcycles,
+                            ),
+                          );
+                        }
 
-                final motorcycles =
-                    viewModel.filterMotorcycles(snapshot.data ?? []);
-                    final representatives =
-                        representativesSnapshot.data ?? [];
+                        final motorcycles =
+                            viewModel.filterMotorcycles(snapshot.data ?? []);
+                        final representatives =
+                            representativesSnapshot.data ?? [];
+                        final payments = paymentsSnapshot.data ?? [];
+                        final totalIncome =
+                            viewModel.totalPaymentsIncome(payments);
 
-                    if (motorcycles.isEmpty) {
-                      return Center(
-                        child: Text(AppLocalizations.of(context)!.no_motorcycles),
-                      );
-                    }
+                        if (motorcycles.isEmpty) {
+                          return Center(
+                            child: Text(
+                              AppLocalizations.of(context)!.no_motorcycles,
+                            ),
+                          );
+                        }
 
-                return ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 90),
-                  itemBuilder: (context, index) {
-                        final motorcycle = motorcycles[index];
-                        return MotorcycleCard(
-                          motorcycle: motorcycle,
-                          representative:
-                              viewModel.activeRepresentativeForMotorcycle(
-                            motorcycle,
-                            representatives,
-                          ),
-                          onEdit: () => _showMotorcycleSheet(motorcycle),
+                        return ListView.separated(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 90),
+                          itemBuilder: (context, index) {
+                            final motorcycle = motorcycles[index];
+                            final motorcycleIncome = viewModel.incomeForMotorcycle(
+                              motorcycle,
+                              payments,
+                              representatives,
+                            );
+                            final motorcyclePercentage = viewModel.incomePercentage(
+                              motorcycleIncome,
+                              totalIncome,
+                            );
+
+                            return MotorcycleCard(
+                              motorcycle: motorcycle,
+                              representative:
+                                  viewModel.activeRepresentativeForMotorcycle(
+                                motorcycle,
+                                representatives,
+                              ),
+                              income: motorcycleIncome,
+                              incomePercentage: motorcyclePercentage,
+                              onEdit: () => _showMotorcycleSheet(motorcycle),
+                            );
+                          },
+                          separatorBuilder: (context, index) =>
+                              const SizedBox(height: 10),
+                          itemCount: motorcycles.length,
                         );
-                  },
-                  separatorBuilder: (context, index) =>
-                      const SizedBox(height: 10),
-                  itemCount: motorcycles.length,
-                );
+                      },
+                    );
                   },
                 );
               },
@@ -244,6 +321,14 @@ class _MotorcyclesState extends State<Motorcycles> {
                     label: AppLocalizations.of(context)!.owner_phone,
                     icon: Icons.phone,
                     keyboardType: TextInputType.phone,
+                    validator: viewModel.requiredValidator,
+                  ),
+                  const SizedBox(height: 12),
+                  MotorcycleInput(
+                    controller: viewModel.ownerNationalIdController,
+                    label: AppLocalizations.of(context)!.national_id,
+                    icon: Icons.badge,
+                    keyboardType: TextInputType.number,
                     validator: viewModel.requiredValidator,
                   ),
                   const SizedBox(height: 12),

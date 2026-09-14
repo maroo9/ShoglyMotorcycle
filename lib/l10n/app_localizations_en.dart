@@ -108,6 +108,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get total_revenue => 'Total Revenue';
 
   @override
+  String get owner_income => 'Owner Income';
+
+  @override
+  String get income_percentage => 'Income Percentage';
+
+  @override
+  String get joined_date => 'Joined Date';
+
+  @override
   String get pending_payments => 'Pending Payments';
 
   @override
@@ -487,4 +496,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subscription_renewal_date => 'Subscription Renewal Date';
+
+  @override
+  String get number_of_vehicles => 'Number of Vehicles';
 }

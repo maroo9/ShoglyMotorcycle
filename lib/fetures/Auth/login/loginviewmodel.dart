@@ -27,7 +27,21 @@ class LoginViewModel extends ChangeNotifier {
       UiUtils.hidediaolog(context);
       UiUtils.showToastmassage("Success", Colors.green);
       await context.read<UserProvider>().loadUser();
-      Navigator.pushReplacementNamed(context, RoutesManager.Mainlayout);
+      final user = context.read<UserProvider>().currentUser;
+      final isOwner = user?.role.trim().toLowerCase() == "owner";
+
+      if (!context.mounted) return;
+      if (isOwner) {
+        Navigator.pushReplacementNamed(
+          context,
+          RoutesManager.MainlayoutforOwners,
+        );
+      } else {
+        Navigator.pushReplacementNamed(
+          context,
+          RoutesManager.Mainlayout,
+        );
+      }
     } on FirebaseAuthException {
       UiUtils.hidediaolog(context);
       UiUtils.showToastmassage("failed to login", Colors.red);

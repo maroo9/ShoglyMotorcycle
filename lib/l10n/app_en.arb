@@ -36,6 +36,9 @@
   "rented_motorcycles": "Rented Motorcycles",
   "under_maintenance": "Under Maintenance",
   "total_revenue": "Total Revenue",
+  "owner_income": "Owner Income",
+  "income_percentage": "Income Percentage",
+  "joined_date": "Joined Date",
   "pending_payments": "Pending Payments",
 
   "add_motorcycle": "Add Motorcycle",
@@ -203,6 +206,7 @@
                 "paid": "Paid",
                 "rent_paid": "Rent Paid",
                 "technician_name": "Technician",
-                "subscription_renewal_date": "Subscription Renewal Date"
+                "subscription_renewal_date": "Subscription Renewal Date",
 
 }
+

@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../Models/MotorcycleModel.dart';
+import '../../../../Models/PaymentModel.dart';
 import '../../../../Models/representativeModel.dart';
 import '../../../../Services/FirebaseServices.dart';
 
@@ -13,16 +14,65 @@ class MotorcyclesViewModel extends ChangeNotifier {
   final TextEditingController colorController = TextEditingController();
   final TextEditingController ownerController = TextEditingController();
   final TextEditingController ownerPhoneController = TextEditingController();
+  final TextEditingController ownerNationalIdController =
+      TextEditingController();
   final TextEditingController subscriptionRenewalDateController =
       TextEditingController();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   String searchText = "";
+  String? selectedMotorcycleIdFilter;
   bool isSaving = false;
   DateTime? selectedSubscriptionRenewalDate;
   MotorcycleModel? editingMotorcycle;
   FloatingActionButtonLocation fabLocation =
       FloatingActionButtonLocation.endFloat;
+
+  void selectMotorcycleIdFilter(String? id) {
+    selectedMotorcycleIdFilter = id;
+    notifyListeners();
+  }
+
+  void updateSearch(String value) {
+    searchText = value.trim().toLowerCase();
+    notifyListeners();
+  }
+
+  void updateFabLocation(FloatingActionButtonLocation location) {
+    fabLocation = location;
+    notifyListeners();
+  }
+
+  List<MotorcycleModel> filterMotorcycles(List<MotorcycleModel> motorcycles) {
+    var filtered = motorcycles;
+
+    if (selectedMotorcycleIdFilter != null &&
+        selectedMotorcycleIdFilter!.isNotEmpty) {
+      filtered = filtered
+          .where((m) => m.id == selectedMotorcycleIdFilter)
+          .toList();
+    }
+
+    if (searchText.isNotEmpty) {
+      filtered = filtered.where((motorcycle) {
+        final searchableText = [
+          motorcycle.id,
+          motorcycle.name,
+          motorcycle.model,
+          motorcycle.licenseNumber,
+          motorcycle.color,
+          motorcycle.ownerId,
+          motorcycle.ownerPhone,
+          motorcycle.ownerNationalId,
+          motorcycle.status,
+        ].join(" ").toLowerCase();
+
+        return searchableText.contains(searchText);
+      }).toList();
+    }
+
+    return filtered;
+  }
 
   Stream<List<MotorcycleModel>> get motorcyclesStream {
     return FirebaseServices.streamMotorcycles();
@@ -30,6 +80,41 @@ class MotorcyclesViewModel extends ChangeNotifier {
 
   Stream<List<RepresentativeModel>> get representativesStream {
     return FirebaseServices.streamRepresentatives();
+  }
+
+  Stream<List<PaymentModel>> get paymentsStream {
+    return FirebaseServices.streamPayments();
+  }
+
+  double incomeForMotorcycle(
+    MotorcycleModel motorcycle,
+    List<PaymentModel> payments,
+    List<RepresentativeModel> representatives,
+  ) {
+    final repIds = representatives
+        .where((r) => r.motorcycleId == motorcycle.id)
+        .map((r) => r.id)
+        .toSet();
+
+    return payments
+        .where((payment) {
+          return payment.isPaid &&
+              (payment.motorcycleId == motorcycle.id ||
+                  (payment.motorcycleId.isEmpty &&
+                      repIds.contains(payment.representativeId)));
+        })
+        .fold<double>(0, (acc, payment) => acc + payment.amount);
+  }
+
+  double totalPaymentsIncome(List<PaymentModel> payments) {
+    return payments
+        .where((payment) => payment.isPaid)
+        .fold<double>(0, (acc, payment) => acc + payment.amount);
+  }
+
+  double incomePercentage(double motorcycleIncome, double totalIncome) {
+    if (totalIncome == 0) return 0.0;
+    return (motorcycleIncome / totalIncome) * 100;
   }
 
   RepresentativeModel? activeRepresentativeForMotorcycle(
@@ -45,34 +130,7 @@ class MotorcyclesViewModel extends ChangeNotifier {
     return null;
   }
 
-  void updateSearch(String value) {
-    searchText = value.trim().toLowerCase();
-    notifyListeners();
-  }
 
-  void updateFabLocation(FloatingActionButtonLocation location) {
-    fabLocation = location;
-    notifyListeners();
-  }
-
-  List<MotorcycleModel> filterMotorcycles(List<MotorcycleModel> motorcycles) {
-    if (searchText.isEmpty) return motorcycles;
-
-    return motorcycles.where((motorcycle) {
-      final searchableText = [
-        motorcycle.id,
-        motorcycle.name,
-        motorcycle.model,
-        motorcycle.licenseNumber,
-        motorcycle.color,
-        motorcycle.ownerId,
-        motorcycle.ownerPhone,
-        motorcycle.status,
-      ].join(" ").toLowerCase();
-
-      return searchableText.contains(searchText);
-    }).toList();
-  }
 
   void prepareForm([MotorcycleModel? motorcycle, String localeName = "en"]) {
     editingMotorcycle = motorcycle;
@@ -84,6 +142,7 @@ class MotorcyclesViewModel extends ChangeNotifier {
     colorController.text = motorcycle?.color ?? "";
     ownerController.text = motorcycle?.ownerId ?? "";
     ownerPhoneController.text = motorcycle?.ownerPhone ?? "";
+    ownerNationalIdController.text = motorcycle?.ownerNationalId ?? "";
     subscriptionRenewalDateController.text = formatSubscriptionRenewalDate(
       selectedSubscriptionRenewalDate!,
       localeName,
@@ -99,7 +158,7 @@ class MotorcyclesViewModel extends ChangeNotifier {
   }
 
   String formatSubscriptionRenewalDate(DateTime date, String localeName) {
-    return DateFormat('EEEE M-d-yyyy', localeName).format(date);
+    return DateFormat('EEEE', localeName).format(date);
   }
 
   Future<bool> saveMotorcycle() async {
@@ -118,6 +177,7 @@ class MotorcyclesViewModel extends ChangeNotifier {
       color: colorController.text.trim(),
       ownerId: ownerController.text.trim(),
       ownerPhone: ownerPhoneController.text.trim(),
+      ownerNationalId: ownerNationalIdController.text.trim(),
       driverId: currentMotorcycle?.driverId,
       imageUrl: currentMotorcycle?.imageUrl ?? "",
       status: currentMotorcycle?.status ?? "Available",
@@ -160,6 +220,7 @@ class MotorcyclesViewModel extends ChangeNotifier {
     colorController.clear();
     ownerController.clear();
     ownerPhoneController.clear();
+    ownerNationalIdController.clear();
     subscriptionRenewalDateController.clear();
     selectedSubscriptionRenewalDate = null;
   }
@@ -173,6 +234,7 @@ class MotorcyclesViewModel extends ChangeNotifier {
     colorController.dispose();
     ownerController.dispose();
     ownerPhoneController.dispose();
+    ownerNationalIdController.dispose();
     subscriptionRenewalDateController.dispose();
     super.dispose();
   }

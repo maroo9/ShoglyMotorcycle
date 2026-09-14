@@ -36,6 +36,9 @@
   "rented_motorcycles": "الدراجات المؤجرة",
   "under_maintenance": "قيد الصيانة",
   "total_revenue": "إجمالي الإيرادات",
+  "owner_income": "دخل المالك",
+  "income_percentage": "نسبة الدخل",
+  "joined_date": "تاريخ الانضمام",
   "pending_payments": "المدفوعات المعلقة",
 
   "add_motorcycle": "إضافة دراجة",
@@ -202,7 +205,5 @@
 "no_maintenance": "لا توجد صيانة",
 "paid": "مدفوع",
 "rent_paid": "تم دفع الإيجار",
-"subscription_renewal_date": "تاريخ تجديد الاشتراك"
-
-
+"subscription_renewal_date": "تاريخ تجديد الاشتراك",
 }

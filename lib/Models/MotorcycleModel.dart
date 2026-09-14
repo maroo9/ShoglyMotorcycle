@@ -8,6 +8,7 @@ class MotorcycleModel {
   final String color;
   final String ownerId;
   final String ownerPhone;
+  final String ownerNationalId;
   final String? driverId;
   final String imageUrl;
   final String status;
@@ -24,6 +25,7 @@ class MotorcycleModel {
     required this.color,
     required this.ownerId,
     this.ownerPhone = "",
+    this.ownerNationalId = "",
     this.driverId,
     required this.imageUrl,
     required this.status,
@@ -42,6 +44,11 @@ class MotorcycleModel {
       color: json["color"] ?? "",
       ownerId: json["ownerId"] ?? "",
       ownerPhone: json["ownerPhone"] ?? "",
+      ownerNationalId: json["ownerNationalId"] ??
+          json["OwnerNationalId"] ??
+          json["national_id"] ??
+          json["OwnerId"] ??
+          "",
       driverId: json["driverId"],
       imageUrl: json["imageUrl"] ?? "",
       status: json["status"] ?? "Available",
@@ -63,6 +70,7 @@ class MotorcycleModel {
       "color": color,
       "ownerId": ownerId,
       "ownerPhone": ownerPhone,
+      "national_id": ownerNationalId,
       "driverId": driverId,
       "imageUrl": imageUrl,
       "status": status,

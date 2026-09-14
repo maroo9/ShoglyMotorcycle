@@ -108,6 +108,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get total_revenue => 'إجمالي الإيرادات';
 
   @override
+  String get owner_income => 'دخل المالك';
+
+  @override
+  String get income_percentage => 'نسبة الدخل';
+
+  @override
+  String get joined_date => 'تاريخ الانضمام';
+
+  @override
   String get pending_payments => 'المدفوعات المعلقة';
 
   @override
@@ -487,4 +496,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subscription_renewal_date => 'تاريخ تجديد الاشتراك';
+
+  @override
+  String get number_of_vehicles => 'عدد المركبات';
 }

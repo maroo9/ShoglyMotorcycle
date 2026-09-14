@@ -18,11 +18,13 @@ class Register extends StatefulWidget {
 class _RegisterState extends State<Register> {
   final viewmodel = RegisterViewModel();
   bool securePassword = true; // this
+  String _selectedRole = "operationManager";
   late TextEditingController _namecontroller; // this
   late TextEditingController _emailcontroller;
   late TextEditingController _passwordcontroller;
   late TextEditingController _phonecontroller;
   late TextEditingController _repasswordcontroller; //
+  late TextEditingController _passcodecontroller;
   GlobalKey<FormState> formkey = GlobalKey<FormState>();
 
   void initState() {
@@ -33,6 +35,7 @@ class _RegisterState extends State<Register> {
     _passwordcontroller = TextEditingController();
     _repasswordcontroller = TextEditingController();
     _phonecontroller = TextEditingController();
+    _passcodecontroller = TextEditingController();
   } // this
   void dispose() {
     _namecontroller.dispose();
@@ -40,6 +43,7 @@ class _RegisterState extends State<Register> {
     _passwordcontroller.dispose();
     _repasswordcontroller.dispose();
     _phonecontroller.dispose();
+    _passcodecontroller.dispose();
     super.dispose();
   }
 
@@ -154,19 +158,66 @@ class _RegisterState extends State<Register> {
                   keyboardType: TextInputType.phone,
                 ),
                 SizedBox(height: 16,),
+                DropdownButtonFormField<String>(
+                  value: _selectedRole,
+                  decoration: InputDecoration(
+                    labelText: "Account Role",
+                    prefixIcon: const Icon(Icons.admin_panel_settings),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  items: const [
+                    DropdownMenuItem(
+                      value: "operationManager",
+                      child: Text("Operation Manager"),
+                    ),
+                    DropdownMenuItem(
+                      value: "owner",
+                      child: Text("Motorcycle Owner"),
+                    ),
+                  ],
+                  onChanged: (value) {
+                    if (value != null) {
+                      setState(() {
+                        _selectedRole = value;
+                      });
+                    }
+                  },
+                ),
+                SizedBox(height: 16,),
+                CustomTextForm(
+                  controller: _passcodecontroller,
+                  validator: (input) {
+                    if (input == null || input.trim().isEmpty) {
+                      return "Admin passcode is required";
+                    }
+                    return null;
+                  },
+                  isObscure: true,
+                  labelText: "Manager Admin Passcode",
+                  prefixIcon: Icons.security,
+                  keyboardType: TextInputType.number,
+                ),
+                SizedBox(height: 16,),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     SizedBox(width: 10,),
                     CustomElevatedButton(
-                        text: AppLocalizations.of(context)!.login,
+                        text: AppLocalizations.of(context)!.register,
                         onPress: () {
-                          viewmodel.Register(context:
-                          context,
+                          if (formkey.currentState?.validate() == true) {
+                            viewmodel.Register(
+                              context: context,
                               name: _namecontroller.text,
                               email: _emailcontroller.text,
                               password: _passwordcontroller.text,
-                              phone: _phonecontroller.text);
+                              phone: _phonecontroller.text,
+                              passcode: _passcodecontroller.text,
+                              role: _selectedRole,
+                            );
+                          }
                         }),
 
                   ],
