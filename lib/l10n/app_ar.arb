@@ -206,4 +206,9 @@
 "paid": "مدفوع",
 "rent_paid": "تم دفع الإيجار",
 "subscription_renewal_date": "تاريخ تجديد الاشتراك",
+"renewal_reminder_title": "معاد تجديد مكنة رقم {motorcycleId}",
+"renewal_reminder_body": "موعد تجديد المكنة بعد 7 أيام",
+  "no_notifications": "لا توجد إشعارات حتى الآن.",
+"new_notification": "إشعار جديد"
+
 }

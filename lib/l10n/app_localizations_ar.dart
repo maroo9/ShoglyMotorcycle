@@ -498,5 +498,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get subscription_renewal_date => 'تاريخ تجديد الاشتراك';
 
   @override
-  String get number_of_vehicles => 'عدد المركبات';
+  String renewal_reminder_title(Object motorcycleId) {
+    return 'معاد تجديد مكنة رقم $motorcycleId';
+  }
+
+  @override
+  String get renewal_reminder_body => 'موعد تجديد المكنة بعد 7 أيام';
+
+  @override
+  String get no_notifications => 'لا توجد إشعارات حتى الآن.';
+
+  @override
+  String get new_notification => 'إشعار جديد';
 }

@@ -1073,11 +1073,29 @@ abstract class AppLocalizations {
   /// **'Subscription Renewal Date'**
   String get subscription_renewal_date;
 
-  /// No description provided for @number_of_vehicles.
+  /// No description provided for @renewal_reminder_title.
   ///
   /// In en, this message translates to:
-  /// **'Number of Vehicles'**
-  String get number_of_vehicles;
+  /// **'Motorcycle Renewal Date: {motorcycleId}'**
+  String renewal_reminder_title(Object motorcycleId);
+
+  /// No description provided for @renewal_reminder_body.
+  ///
+  /// In en, this message translates to:
+  /// **'The motorcycle renewal is due in 7 days'**
+  String get renewal_reminder_body;
+
+  /// No description provided for @no_notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet.'**
+  String get no_notifications;
+
+  /// No description provided for @new_notification.
+  ///
+  /// In en, this message translates to:
+  /// **'New notification'**
+  String get new_notification;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

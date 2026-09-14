@@ -207,6 +207,10 @@
                 "rent_paid": "Rent Paid",
                 "technician_name": "Technician",
                 "subscription_renewal_date": "Subscription Renewal Date",
+                "renewal_reminder_title": "Motorcycle Renewal Date: {motorcycleId}",
+                "renewal_reminder_body": "The motorcycle renewal is due in 7 days",
+                  "no_notifications": "No notifications yet.",
+                  "new_notification": "New notification"
 
 }
 

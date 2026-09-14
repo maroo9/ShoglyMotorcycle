@@ -5,6 +5,7 @@ class UserModel {
   final String name;
   final String email;
   final String? phone;
+  final String? nationalId;
   final String role;
   final String? profileImage;
   final Timestamp createdAt;
@@ -16,6 +17,7 @@ class UserModel {
     required this.name,
     required this.email,
     this.phone,
+    this.nationalId,
     required this.role,
     this.profileImage,
     required this.createdAt,
@@ -26,7 +28,11 @@ class UserModel {
       id: json["id"] ?? "",
       name: json["name"] ?? "",
       email: json["email"] ?? "",
-      phone: json["phone"],
+      phone: json["phone"] ?? json["ownerPhone"] ?? json["owner_phone"],
+      nationalId: json["nationalId"] ??
+          json["national_id"] ??
+          json["OwnerNationalId"] ??
+          json["ownerNationalId"],
       role: json["role"] ?? "operationManager",
       profileImage: json["profileImage"],
       createdAt: json["createdAt"] ?? Timestamp.now(),
@@ -39,11 +45,12 @@ class UserModel {
       "name": name,
       "email": email,
       "phone": phone,
+      "nationalId": nationalId,
+      "national_id": nationalId,
       "role": role,
       "profileImage": profileImage,
       "createdAt": createdAt,
     };
   }
-
-
 }
+

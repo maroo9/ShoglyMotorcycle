@@ -498,5 +498,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subscription_renewal_date => 'Subscription Renewal Date';
 
   @override
-  String get number_of_vehicles => 'Number of Vehicles';
+  String renewal_reminder_title(Object motorcycleId) {
+    return 'Motorcycle Renewal Date: $motorcycleId';
+  }
+
+  @override
+  String get renewal_reminder_body => 'The motorcycle renewal is due in 7 days';
+
+  @override
+  String get no_notifications => 'No notifications yet.';
+
+  @override
+  String get new_notification => 'New notification';
 }

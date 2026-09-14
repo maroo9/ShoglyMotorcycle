@@ -7,6 +7,7 @@ import 'package:shoghly/Models/representativeModel.dart';
 import 'package:shoghly/fetures/mainlayout/tabs/Motorcycles/Motorcycles.dart';
 
 import '../Models/MaintenanceModel.dart';
+import '../Models/NotificationModel.dart';
 import '../Models/UserModel (Operation Manager).dart';
 
 class FirebaseServices {
@@ -108,9 +109,34 @@ class FirebaseServices {
     DocumentReference<MaintenanceModel> Maintenancedocument = MaintenanceCollections.doc(Maintenance.id);
     return Maintenancedocument.set(Maintenance);
   }
+// add the notfication the firestore:
+  static Future<void> addNotification(NotificationModel notification) async {
+    FirebaseFirestore an = FirebaseFirestore.instance;
+    CollectionReference<NotificationModel> notificationsCollection =
+    an.collection("notifications").withConverter<NotificationModel>(
+      fromFirestore: (snapshot, _) =>
+          NotificationModel.fromJson(snapshot.data()!),
+      toFirestore: (notification, _) => notification.toJson(),
+    );
+
+    await notificationsCollection.add(notification);
+  }
 
 
 
+  static Stream<List<NotificationModel>>streamNotficationss(String userId){
+    final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+    return _firestore
+        .collection("notifications")
+        .where("userId", isEqualTo: userId).orderBy("createdAt", descending: true)
+        .withConverter<NotificationModel>(
+      fromFirestore: (snapshot, _) =>
+          NotificationModel.fromJson(snapshot.data()!),
+      toFirestore: (notification, _) => notification.toJson(),
+    )
+        .snapshots()
+        .map((query) => query.docs.map((doc) => doc.data()).toList());
+  }
 
 
 
