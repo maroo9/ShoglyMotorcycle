@@ -1096,6 +1096,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New notification'**
   String get new_notification;
+
+  /// No description provided for @working_days.
+  ///
+  /// In en, this message translates to:
+  /// **'Working Days'**
+  String get working_days;
+
+  /// No description provided for @monthly_investment_return.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Investment Return'**
+  String get monthly_investment_return;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -210,7 +210,9 @@
                 "renewal_reminder_title": "Motorcycle Renewal Date: {motorcycleId}",
                 "renewal_reminder_body": "The motorcycle renewal is due in 7 days",
                   "no_notifications": "No notifications yet.",
-                  "new_notification": "New notification"
+                  "new_notification": "New notification",
+                   "working_days": "Working Days",
+                    "monthly_investment_return": "Monthly Investment Return"
 
 }
 

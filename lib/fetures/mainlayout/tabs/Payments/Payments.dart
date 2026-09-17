@@ -87,7 +87,7 @@ class _PaymentsState extends State<Payments> {
                   stream: viewModel.representativesStream,
                   builder: (context, representativesSnapshot) {
                     if (paymentsSnapshot.connectionState ==
-                            ConnectionState.waiting ||
+                        ConnectionState.waiting ||
                         representativesSnapshot.connectionState ==
                             ConnectionState.waiting) {
                       return const Center(child: CircularProgressIndicator());
@@ -125,7 +125,7 @@ class _PaymentsState extends State<Payments> {
                         );
                       },
                       separatorBuilder: (context, index) =>
-                          const SizedBox(height: 10),
+                      const SizedBox(height: 10),
                       itemCount: representatives.length,
                     );
                   },
@@ -151,9 +151,9 @@ class _PaymentsState extends State<Payments> {
   }
 
   Future<void> _confirmDailyReset(
-    BuildContext context,
-    List<PaymentModel> payments,
-  ) async {
+      BuildContext context,
+      List<PaymentModel> payments,
+      ) async {
     final messenger = ScaffoldMessenger.of(context);
     final cancelText = AppLocalizations.of(context)!.cancel;
     final formattedDate =
@@ -206,9 +206,9 @@ class _PaymentsState extends State<Payments> {
 
 
   void _showPaymentSheet(
-    RepresentativeModel representative,
-    PaymentModel? payment,
-  ) {
+      RepresentativeModel representative,
+      PaymentModel? payment,
+      ) {
     viewModel.preparePayment(payment);
     final formattedDate =
         "${viewModel.selectedDate.year}-${viewModel.selectedDate.month.toString().padLeft(2, '0')}-${viewModel.selectedDate.day.toString().padLeft(2, '0')}";
@@ -285,7 +285,7 @@ class _PaymentsState extends State<Payments> {
                         isExpanded: true,
                         decoration: InputDecoration(
                           labelText:
-                              AppLocalizations.of(context)!.payment_method,
+                          AppLocalizations.of(context)!.payment_method,
                           prefixIcon: const Icon(Icons.account_balance_wallet),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
@@ -324,9 +324,9 @@ class _PaymentsState extends State<Payments> {
                       viewModel.isSaving
                           ? const Center(child: CircularProgressIndicator())
                           : CustomElevatedButton(
-                              text: AppLocalizations.of(context)!.save,
-                              onPress: () => _savePayment(representative),
-                            ),
+                        text: AppLocalizations.of(context)!.save,
+                        onPress: () => _savePayment(representative),
+                      ),
                     ],
                   ),
                 ),
@@ -357,7 +357,6 @@ class _PaymentsState extends State<Payments> {
   }
 
 }
-
 
 
 

@@ -510,4 +510,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get new_notification => 'New notification';
+
+  @override
+  String get working_days => 'Working Days';
+
+  @override
+  String get monthly_investment_return => 'Monthly Investment Return';
 }

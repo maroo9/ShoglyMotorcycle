@@ -1,9 +1,11 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../Core/AssetsManger/AssetsManger.dart';
 import '../../../../Core/ColorsManger/Colorsmanger.dart';
 import '../../../../Core/routesMnager/RoutesManger.dart';
+import '../../../../Providers/UserProvider.dart';
 
 class Splashscreen extends StatefulWidget {
   const Splashscreen({super.key});
@@ -50,8 +52,21 @@ class _SplashscreenState extends State<Splashscreen>
 
     try {
       final user = FirebaseAuth.instance.currentUser;
+
       if (user != null) {
-        nextRoute = RoutesManager.Mainlayout;
+        // Load the app-level profile (name/role/etc.) for this
+        // logged-in Firebase user, same as LoginViewModel does.
+        await context.read<UserProvider>().loadUser();
+
+        if (!mounted) return;
+
+        final currentUser = context.read<UserProvider>().currentUser;
+        final isOwner =
+            currentUser?.role.trim().toLowerCase() == "owner";
+
+        nextRoute = isOwner
+            ? RoutesManager.MainlayoutforOwners
+            : RoutesManager.Mainlayout;
       }
     } catch (_) {
       nextRoute = RoutesManager.Logins;
@@ -60,7 +75,7 @@ class _SplashscreenState extends State<Splashscreen>
     if (!mounted) return;
     Navigator.of(context).pushNamedAndRemoveUntil(
       nextRoute,
-      (route) => false,
+          (route) => false,
     );
   }
 

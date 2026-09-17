@@ -375,3 +375,6 @@ class _ProfileInfoRow extends StatelessWidget {
     );
   }
 }
+
+
+//               AppLocalizations.of(context)!.working_days + ": ${ownerDays.toStringAsFixed(1)}",

@@ -25,11 +25,11 @@ abstract class RoutesManager {
   static Map<String,WidgetBuilder> routes={
     splashscreen:(context)=>Splashscreen(),
     Mainlayout :(context)=>MainLayout(),
-     Logins :(context)=>Login(),
+    Logins :(context)=>Login(),
     Rigesters :(context)=>Register(),
     // Maps :(context)=>GoogleMaps(),
     // Chats:(context)=>ChatScreen(otherUserId: "",),
-     ForgetPassword:(context)=>forgetPassword(),
+    ForgetPassword:(context)=>forgetPassword(),
     OwnerProfiles:(context)=>Ownerprofile(),
     MotorCyclesOwners:(context)=>MotorCyclesOwner(),
     MainlayoutforOwners:(context)=>Mainlayoutforowner(),

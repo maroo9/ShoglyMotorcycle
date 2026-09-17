@@ -6,6 +6,7 @@ import 'package:shoghly/Models/PaymentModel.dart';
 import 'package:shoghly/Models/representativeModel.dart';
 import 'package:shoghly/fetures/mainlayout/tabs/Motorcycles/Motorcycles.dart';
 
+import '../Models/MotorcycleIncomeRecordModel.dart';
 import '../Models/MaintenanceModel.dart';
 import '../Models/NotificationModel.dart';
 import '../Models/UserModel (Operation Manager).dart';
@@ -86,7 +87,7 @@ class FirebaseServices {
     DocumentReference<RepresentativeModel> representativedocument = RepresentativeCollections.doc(representative.id);
     return representativedocument.set(representative);
   }
-
+  /// The Payments withe the reset day   section  the firestore:
   static Future<void> addPaymentsTofirestore(PaymentModel payment) {
     FirebaseFirestore dbs = FirebaseFirestore.instance;
     CollectionReference<PaymentModel>paymentCollections =
@@ -98,18 +99,17 @@ class FirebaseServices {
     return paymentedocument.set(payment);
   }
 
-
+  /// The Maintance  section  the firestore:
   static Future<void> addMentanceTofirestore(MaintenanceModel Maintenance ) {
     FirebaseFirestore dbs = FirebaseFirestore.instance;
     CollectionReference<MaintenanceModel>MaintenanceCollections =
     dbs.collection("Maintenances").withConverter<MaintenanceModel>(
       fromFirestore: (snapshot, _) => MaintenanceModel.fromJson(snapshot.data()!),
-      toFirestore: (payment, _) => payment.toJson(),
+      toFirestore: (Maintenance, _) => Maintenance.toJson(),
     );
     DocumentReference<MaintenanceModel> Maintenancedocument = MaintenanceCollections.doc(Maintenance.id);
     return Maintenancedocument.set(Maintenance);
   }
-// add the notfication the firestore:
   static Future<void> addNotification(NotificationModel notification) async {
     FirebaseFirestore an = FirebaseFirestore.instance;
     CollectionReference<NotificationModel> notificationsCollection =
@@ -124,30 +124,47 @@ class FirebaseServices {
 
 
 
-  static Stream<List<NotificationModel>>streamNotficationss(String userId){
-    final FirebaseFirestore _firestore = FirebaseFirestore.instance;
-    return _firestore
-        .collection("notifications")
-        .where("userId", isEqualTo: userId).orderBy("createdAt", descending: true)
-        .withConverter<NotificationModel>(
-      fromFirestore: (snapshot, _) =>
-          NotificationModel.fromJson(snapshot.data()!),
-      toFirestore: (notification, _) => notification.toJson(),
-    )
-        .snapshots()
-        .map((query) => query.docs.map((doc) => doc.data()).toList());
+  static Future<void> addTotalIncome( MotorcycleIncomeRecordModel totalincome) async {
+    FirebaseFirestore an = FirebaseFirestore.instance;
+    CollectionReference<MotorcycleIncomeRecordModel>incomesCollection=
+    an.collection("totalincomes").withConverter<MotorcycleIncomeRecordModel>(
+      fromFirestore: (snapshot, _) => MotorcycleIncomeRecordModel.fromjson(snapshot.data()!, snapshot.id),
+      toFirestore: (income, _) => income.tojson(),
+    );
+
+    await incomesCollection.add(totalincome);
   }
 
+  // Archives every payment passed in into `totalincomes` (permanent),
+  /// then deletes them from `Payments`. Atomic — either both happen or neither.
+  static Future<void> archiveAndResetDay(
+      List<PaymentModel> paymentsToArchive,
+      ) async {
+    final FirebaseFirestore db = FirebaseFirestore.instance;
+    final WriteBatch batch = db.batch();
 
+    for (final payment in paymentsToArchive) {
+      final DocumentReference incomeRef =
+      db.collection("totalincomes").doc(); // new permanent record
 
+      final MotorcycleIncomeRecordModel record = MotorcycleIncomeRecordModel(
+        id: incomeRef.id,
+        motorcycleId: payment.motorcycleId,
+        representativeId: payment.representativeId,
+        TOTAL: payment.amount,
+        date: payment.paymentDate.toDate(),
+        note: "Daily Reset Archive",
+      );
 
+      batch.set(incomeRef, record.tojson());
 
+      final DocumentReference paymentRef =
+      db.collection("Payments").doc(payment.id);
+      batch.delete(paymentRef);
+    }
 
-
-
-
-
-
+    await batch.commit();
+  }
 
 
 
@@ -216,6 +233,61 @@ class FirebaseServices {
   }
 
 
+
+
+
+
+
+
+
+
+
+  static Stream<List<MotorcycleIncomeRecordModel>> streamIncomes() {
+    final FirebaseFirestore firestore = FirebaseFirestore.instance;
+
+    final CollectionReference<MotorcycleIncomeRecordModel> incomesCollection =
+    firestore
+        .collection("totalincomes")
+        .withConverter<MotorcycleIncomeRecordModel>(
+      fromFirestore: (snapshot, _) =>
+          MotorcycleIncomeRecordModel.fromjson(
+            snapshot.data()!,
+            snapshot.id,
+          ),
+      toFirestore: (totalincome, _) => totalincome.tojson(),
+    );
+
+    return incomesCollection.snapshots().map(
+          (query) => query.docs.map((doc) => doc.data()).toList(),
+    );
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  static Stream<List<NotificationModel>>streamNotficationss(String userId){
+    final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+    return _firestore
+        .collection("notifications")
+        .where("userId", isEqualTo: userId).orderBy("createdAt", descending: true)
+        .withConverter<NotificationModel>(
+      fromFirestore: (snapshot, _) =>
+          NotificationModel.fromJson(snapshot.data()!),
+      toFirestore: (notification, _) => notification.toJson(),
+    )
+        .snapshots()
+        .map((query) => query.docs.map((doc) => doc.data()).toList());
+  }
 
 
 

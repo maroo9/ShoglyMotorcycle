@@ -209,6 +209,9 @@
 "renewal_reminder_title": "معاد تجديد مكنة رقم {motorcycleId}",
 "renewal_reminder_body": "موعد تجديد المكنة بعد 7 أيام",
   "no_notifications": "لا توجد إشعارات حتى الآن.",
-"new_notification": "إشعار جديد"
+"new_notification": "إشعار جديد",
+  "working_days": "أيام التشغيل",
+  "monthly_investment_return": "العائد الاستثماري الشهري"
+
 
 }

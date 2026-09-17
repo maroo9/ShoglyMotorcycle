@@ -84,7 +84,7 @@ class _MotorcyclesState extends State<Motorcycles> {
                   builder: (context, mSnapshot) {
                     final allMotors = mSnapshot.data ?? [];
                     final validSelectedId = allMotors.any(
-                      (m) => m.id == viewModel.selectedMotorcycleIdFilter,
+                          (m) => m.id == viewModel.selectedMotorcycleIdFilter,
                     )
                         ? viewModel.selectedMotorcycleIdFilter
                         : null;
@@ -139,7 +139,7 @@ class _MotorcyclesState extends State<Motorcycles> {
                       stream: viewModel.motorcyclesStream,
                       builder: (context, snapshot) {
                         if (snapshot.connectionState ==
-                                ConnectionState.waiting ||
+                            ConnectionState.waiting ||
                             representativesSnapshot.connectionState ==
                                 ConnectionState.waiting ||
                             paymentsSnapshot.connectionState ==
@@ -159,12 +159,12 @@ class _MotorcyclesState extends State<Motorcycles> {
                         }
 
                         final motorcycles =
-                            viewModel.filterMotorcycles(snapshot.data ?? []);
+                        viewModel.filterMotorcycles(snapshot.data ?? []);
                         final representatives =
                             representativesSnapshot.data ?? [];
                         final payments = paymentsSnapshot.data ?? [];
                         final totalIncome =
-                            viewModel.totalPaymentsIncome(payments);
+                        viewModel.totalPaymentsIncome(payments);
 
                         if (motorcycles.isEmpty) {
                           return Center(
@@ -191,7 +191,7 @@ class _MotorcyclesState extends State<Motorcycles> {
                             return MotorcycleCard(
                               motorcycle: motorcycle,
                               representative:
-                                  viewModel.activeRepresentativeForMotorcycle(
+                              viewModel.activeRepresentativeForMotorcycle(
                                 motorcycle,
                                 representatives,
                               ),
@@ -201,7 +201,7 @@ class _MotorcyclesState extends State<Motorcycles> {
                             );
                           },
                           separatorBuilder: (context, index) =>
-                              const SizedBox(height: 10),
+                          const SizedBox(height: 10),
                           itemCount: motorcycles.length,
                         );
                       },
@@ -335,7 +335,7 @@ class _MotorcyclesState extends State<Motorcycles> {
                   MotorcycleInput(
                     controller: viewModel.subscriptionRenewalDateController,
                     label:
-                        AppLocalizations.of(context)!.subscription_renewal_date,
+                    AppLocalizations.of(context)!.subscription_renewal_date,
                     icon: Icons.calendar_today,
                     readOnly: true,
                     onTap: _pickSubscriptionRenewalDate,
@@ -345,9 +345,9 @@ class _MotorcyclesState extends State<Motorcycles> {
                   viewModel.isSaving
                       ? const Center(child: CircularProgressIndicator())
                       : CustomElevatedButton(
-                          text: AppLocalizations.of(context)!.save_motorcycle,
-                          onPress: _saveMotorcycle,
-                        ),
+                    text: AppLocalizations.of(context)!.save_motorcycle,
+                    onPress: _saveMotorcycle,
+                  ),
                 ],
               ),
             ),
@@ -384,8 +384,8 @@ class _MotorcyclesState extends State<Motorcycles> {
         content: Text(
           isSaved
               ? isEditing
-                  ? "Motorcycle updated successfully"
-                  : "Motorcycle added successfully"
+              ? "Motorcycle updated successfully"
+              : "Motorcycle added successfully"
               : "Failed to save motorcycle",
         ),
       ),

@@ -510,4 +510,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get new_notification => 'إشعار جديد';
+
+  @override
+  String get working_days => 'أيام التشغيل';
+
+  @override
+  String get monthly_investment_return => 'العائد الاستثماري الشهري';
 }
