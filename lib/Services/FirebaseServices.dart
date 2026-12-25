@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shoghly/Models/MotorcycleModel.dart';
 import 'package:shoghly/Models/PaymentModel.dart';
+import 'package:shoghly/Models/DebtModel.dart';
 import 'package:shoghly/Models/representativeModel.dart';
 import 'package:shoghly/fetures/mainlayout/tabs/Motorcycles/Motorcycles.dart';
 
@@ -97,6 +98,39 @@ class FirebaseServices {
     );
     DocumentReference<PaymentModel> paymentedocument = paymentCollections.doc(payment.id);
     return paymentedocument.set(payment);
+  }
+
+  static CollectionReference<DebtModel> get _debts => FirebaseFirestore.instance
+      .collection('Debts')
+      .withConverter<DebtModel>(
+        fromFirestore: (snapshot, _) => DebtModel.fromJson(snapshot.data()!),
+        toFirestore: (debt, _) => debt.toJson(),
+      );
+
+  static Stream<List<DebtModel>> streamDebts() => _debts.snapshots().map(
+      (query) => query.docs.map((doc) => doc.data()).toList());
+
+  static Future<void> saveDebt(DebtModel debt) => _debts.doc(debt.id).set(debt);
+
+  static Future<void> addDebtRepayment(String debtId, DebtRepayment repayment) async {
+    final ref = _debts.doc(debtId);
+    await FirebaseFirestore.instance.runTransaction((transaction) async {
+      final snapshot = await transaction.get(ref);
+      final debt = snapshot.data();
+      if (debt == null) throw StateError('Debt was not found.');
+      if (repayment.amount <= 0 || repayment.amount > debt.remainingAmount + 0.001) {
+        throw StateError('Repayment must be greater than zero and no more than the remaining balance.');
+      }
+      transaction.set(ref, DebtModel(
+        id: debt.id,
+        personName: debt.personName,
+        representativeId: debt.representativeId,
+        originalAmount: debt.originalAmount,
+        date: debt.date,
+        note: debt.note,
+        repayments: [...debt.repayments, repayment],
+      ));
+    });
   }
 
   /// The Maintance  section  the firestore:

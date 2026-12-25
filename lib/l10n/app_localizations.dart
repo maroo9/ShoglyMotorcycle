@@ -1108,6 +1108,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Monthly Investment Return'**
   String get monthly_investment_return;
+
+  /// No description provided for @indebtedness.
+  ///
+  /// In en, this message translates to:
+  /// **'Indebtedness'**
+  String get indebtedness;
+
+  /// No description provided for @new_debt.
+  ///
+  /// In en, this message translates to:
+  /// **'New debt'**
+  String get new_debt;
+
+  /// No description provided for @total_outstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'Total outstanding'**
+  String get total_outstanding;
+
+  /// No description provided for @open_debts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} open'**
+  String open_debts(Object count);
+
+  /// No description provided for @no_debts_recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'No debts recorded yet. Tap “New debt” to add one.'**
+  String get no_debts_recorded;
+
+  /// No description provided for @could_not_load_debts.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load debts.'**
+  String get could_not_load_debts;
+
+  /// No description provided for @record_a_debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a debt'**
+  String get record_a_debt;
+
+  /// No description provided for @representative_optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Representative (optional)'**
+  String get representative_optional;
+
+  /// No description provided for @person_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Person name'**
+  String get person_name;
+
+  /// No description provided for @amount_egp.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (EGP)'**
+  String get amount_egp;
+
+  /// No description provided for @details_optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Details (optional)'**
+  String get details_optional;
+
+  /// No description provided for @save_debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Save debt'**
+  String get save_debt;
+
+  /// No description provided for @saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get saving;
+
+  /// No description provided for @enter_valid_name_amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name and a valid amount.'**
+  String get enter_valid_name_amount;
+
+  /// No description provided for @could_not_save_debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save debt.'**
+  String get could_not_save_debt;
+
+  /// No description provided for @debt_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt details'**
+  String get debt_details;
+
+  /// No description provided for @could_not_load_debt_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load debt details.'**
+  String get could_not_load_debt_details;
+
+  /// No description provided for @debt_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'This debt was not found.'**
+  String get debt_not_found;
+
+  /// No description provided for @paid_in_full.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in full'**
+  String get paid_in_full;
+
+  /// No description provided for @remaining_amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining {amount} EGP'**
+  String remaining_amount(Object amount);
+
+  /// No description provided for @original_amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Original debt'**
+  String get original_amount;
+
+  /// No description provided for @repaid_amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Repaid'**
+  String get repaid_amount;
+
+  /// No description provided for @remaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get remaining;
+
+  /// No description provided for @repayment_history.
+  ///
+  /// In en, this message translates to:
+  /// **'Repayment history'**
+  String get repayment_history;
+
+  /// No description provided for @add_payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add payment'**
+  String get add_payment;
+
+  /// No description provided for @no_repayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No repayments recorded yet.'**
+  String get no_repayments;
+
+  /// No description provided for @payment_from.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment from {name}'**
+  String payment_from(Object name);
+
+  /// No description provided for @amount_received_egp.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount received (EGP)'**
+  String get amount_received_egp;
+
+  /// No description provided for @note_optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get note_optional;
+
+  /// No description provided for @save_payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Save payment'**
+  String get save_payment;
+
+  /// No description provided for @enter_amount_within_balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount up to the remaining balance.'**
+  String get enter_amount_within_balance;
+
+  /// No description provided for @could_not_record_repayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not record repayment.'**
+  String get could_not_record_repayment;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

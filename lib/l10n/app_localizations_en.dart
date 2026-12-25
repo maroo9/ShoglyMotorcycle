@@ -516,4 +516,106 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get monthly_investment_return => 'Monthly Investment Return';
+
+  @override
+  String get indebtedness => 'Indebtedness';
+
+  @override
+  String get new_debt => 'New debt';
+
+  @override
+  String get total_outstanding => 'Total outstanding';
+
+  @override
+  String open_debts(Object count) {
+    return '$count open';
+  }
+
+  @override
+  String get no_debts_recorded => 'No debts recorded yet. Tap “New debt” to add one.';
+
+  @override
+  String get could_not_load_debts => 'Could not load debts.';
+
+  @override
+  String get record_a_debt => 'Record a debt';
+
+  @override
+  String get representative_optional => 'Representative (optional)';
+
+  @override
+  String get person_name => 'Person name';
+
+  @override
+  String get amount_egp => 'Amount (EGP)';
+
+  @override
+  String get details_optional => 'Details (optional)';
+
+  @override
+  String get save_debt => 'Save debt';
+
+  @override
+  String get saving => 'Saving...';
+
+  @override
+  String get enter_valid_name_amount => 'Enter a name and a valid amount.';
+
+  @override
+  String get could_not_save_debt => 'Could not save debt.';
+
+  @override
+  String get debt_details => 'Debt details';
+
+  @override
+  String get could_not_load_debt_details => 'Could not load debt details.';
+
+  @override
+  String get debt_not_found => 'This debt was not found.';
+
+  @override
+  String get paid_in_full => 'Paid in full';
+
+  @override
+  String remaining_amount(Object amount) {
+    return 'Remaining $amount EGP';
+  }
+
+  @override
+  String get original_amount => 'Original debt';
+
+  @override
+  String get repaid_amount => 'Repaid';
+
+  @override
+  String get remaining => 'Remaining';
+
+  @override
+  String get repayment_history => 'Repayment history';
+
+  @override
+  String get add_payment => 'Add payment';
+
+  @override
+  String get no_repayments => 'No repayments recorded yet.';
+
+  @override
+  String payment_from(Object name) {
+    return 'Payment from $name';
+  }
+
+  @override
+  String get amount_received_egp => 'Amount received (EGP)';
+
+  @override
+  String get note_optional => 'Note (optional)';
+
+  @override
+  String get save_payment => 'Save payment';
+
+  @override
+  String get enter_amount_within_balance => 'Enter an amount up to the remaining balance.';
+
+  @override
+  String get could_not_record_repayment => 'Could not record repayment.';
 }

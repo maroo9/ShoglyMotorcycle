@@ -516,4 +516,106 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get monthly_investment_return => 'العائد الاستثماري الشهري';
+
+  @override
+  String get indebtedness => 'المديونيات';
+
+  @override
+  String get new_debt => 'مديونية جديدة';
+
+  @override
+  String get total_outstanding => 'إجمالي المديونيات المستحقة';
+
+  @override
+  String open_debts(Object count) {
+    return '$count مديونية مفتوحة';
+  }
+
+  @override
+  String get no_debts_recorded => 'لا توجد مديونيات مسجلة حتى الآن. اضغط على «مديونية جديدة» لإضافة مديونية.';
+
+  @override
+  String get could_not_load_debts => 'تعذر تحميل المديونيات.';
+
+  @override
+  String get record_a_debt => 'تسجيل مديونية';
+
+  @override
+  String get representative_optional => 'المندوب (اختياري)';
+
+  @override
+  String get person_name => 'اسم الشخص';
+
+  @override
+  String get amount_egp => 'المبلغ (جنيه مصري)';
+
+  @override
+  String get details_optional => 'التفاصيل (اختياري)';
+
+  @override
+  String get save_debt => 'حفظ المديونية';
+
+  @override
+  String get saving => 'جارٍ الحفظ...';
+
+  @override
+  String get enter_valid_name_amount => 'يرجى إدخال الاسم ومبلغ صحيح.';
+
+  @override
+  String get could_not_save_debt => 'تعذر حفظ المديونية.';
+
+  @override
+  String get debt_details => 'تفاصيل المديونية';
+
+  @override
+  String get could_not_load_debt_details => 'تعذر تحميل تفاصيل المديونية.';
+
+  @override
+  String get debt_not_found => 'لم يتم العثور على هذه المديونية.';
+
+  @override
+  String get paid_in_full => 'تم السداد بالكامل';
+
+  @override
+  String remaining_amount(Object amount) {
+    return 'المتبقي $amount جنيه';
+  }
+
+  @override
+  String get original_amount => 'أصل المديونية';
+
+  @override
+  String get repaid_amount => 'المبلغ المسدد';
+
+  @override
+  String get remaining => 'المبلغ المتبقي';
+
+  @override
+  String get repayment_history => 'سجل السداد';
+
+  @override
+  String get add_payment => 'إضافة دفعة';
+
+  @override
+  String get no_repayments => 'لا توجد دفعات مسجلة حتى الآن.';
+
+  @override
+  String payment_from(Object name) {
+    return 'دفعة من $name';
+  }
+
+  @override
+  String get amount_received_egp => 'المبلغ المستلم (جنيه مصري)';
+
+  @override
+  String get note_optional => 'ملاحظة (اختياري)';
+
+  @override
+  String get save_payment => 'حفظ الدفعة';
+
+  @override
+  String get enter_amount_within_balance => 'يرجى إدخال مبلغ لا يتجاوز الرصيد المتبقي.';
+
+  @override
+  String get could_not_record_repayment => 'تعذر تسجيل الدفعة.';
 }

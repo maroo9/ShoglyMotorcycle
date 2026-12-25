@@ -212,7 +212,42 @@
                   "no_notifications": "No notifications yet.",
                   "new_notification": "New notification",
                    "working_days": "Working Days",
-                    "monthly_investment_return": "Monthly Investment Return"
+                    "monthly_investment_return": "Monthly Investment Return",
+                      "indebtedness": "Indebtedness",
+                      "new_debt": "New debt",
+                      "total_outstanding": "Total outstanding",
+                      "open_debts": "{count} open",
+                      "no_debts_recorded": "No debts recorded yet. Tap “New debt” to add one.",
+                      "could_not_load_debts": "Could not load debts.",
+                      "record_a_debt": "Record a debt",
+                      "representative_optional": "Representative (optional)",
+                      "person_name": "Person name",
+                      "amount_egp": "Amount (EGP)",
+                      "details_optional": "Details (optional)",
+                      "save_debt": "Save debt",
+                      "saving": "Saving...",
+                      "enter_valid_name_amount": "Enter a name and a valid amount.",
+                      "could_not_save_debt": "Could not save debt.",
+                      "debt_details": "Debt details",
+                      "could_not_load_debt_details": "Could not load debt details.",
+                      "debt_not_found": "This debt was not found.",
+                      "paid_in_full": "Paid in full",
+                      "remaining_amount": "Remaining {amount} EGP",
+                      "original_amount": "Original debt",
+                      "repaid_amount": "Repaid",
+                      "remaining": "Remaining",
+                      "repayment_history": "Repayment history",
+                      "add_payment": "Add payment",
+                      "no_repayments": "No repayments recorded yet.",
+                      "payment_from": "Payment from {name}",
+                      "amount_received_egp": "Amount received (EGP)",
+                      "note_optional": "Note (optional)",
+                      "cancel": "Cancel",
+                      "save_payment": "Save payment",
+                      "enter_amount_within_balance": "Enter an amount up to the remaining balance.",
+                      "could_not_record_repayment": "Could not record repayment."
+
+
 
 }
 

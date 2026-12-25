@@ -5,6 +5,7 @@ import 'package:shoghly/fetures/mainlayout/tabs/Home/Home.dart';
 import 'package:shoghly/fetures/mainlayout/tabs/Maintenance/Maintance.dart';
 import 'package:shoghly/fetures/mainlayout/tabs/Motorcycles/Motorcycles.dart';
 import 'package:shoghly/fetures/mainlayout/tabs/Payments/Payments.dart';
+import 'package:shoghly/fetures/mainlayout/tabs/Indebtedness/Indebtedness.dart';
 import 'tabs/representative/Representative.dart';
 import '../../Core/ColorsManger/Colorsmanger.dart';
 import '../../l10n/app_localizations.dart';
@@ -29,6 +30,7 @@ class _MainLayoutState extends State<MainLayout> {
       Motorcycles(),
       Representative(),
       Payments(),
+      Indebtedness(),
       Maintance(),
     ];
   }
@@ -78,6 +80,10 @@ class _MainLayoutState extends State<MainLayout> {
         BottomNavigationBarItem(
           icon: const Icon(Icons.monetization_on),
           label: AppLocalizations.of(context)!.payments,
+        ),
+        const BottomNavigationBarItem(
+          icon: Icon(Icons.account_balance_wallet),
+          label: 'Debts',
         ),
         BottomNavigationBarItem(
           icon: const Icon(Icons.settings),
