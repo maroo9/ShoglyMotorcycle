@@ -10,7 +10,7 @@ import 'package:shoghly/OwnerOnlyScreens/MainlayoutofOwner/MainlayoutforOwner.da
 import 'package:shoghly/OwnerOnlyScreens/MainlayoutofOwner/Tabs/MotorCyclesOwner/MotorCyclesOwner.dart';
 import 'package:shoghly/OwnerOnlyScreens/MainlayoutofOwner/Tabs/OwnerProfile/OwnerProfile.dart';
 import 'package:shoghly/OwnerOnlyScreens/MainlayoutofOwner/MainlayoutforOwner.dart';
-
+import 'package:shoghly/fetures/mainlayout/tabs/Indebtedness/Indebtedness.dart';
 abstract class RoutesManager {
   static const String splashscreen="/Splashscreen/";
   static const String Mainlayout="/mainlayout/";
@@ -19,6 +19,7 @@ abstract class RoutesManager {
   static const String OwnerProfiles="/OwnerProfile/";
   static const String MotorCyclesOwners="/MotorCyclesOwner/";
   static const String MainlayoutforOwners="/MainlayoutforOwner/";
+  static const String Indebtednesss="/Indebtedness/";
   //static const String Maps="/Googlemaps/";
   //static const String Chats="/ChatScreen/";
   static const String ForgetPassword="/forgetPassword/";
@@ -27,6 +28,7 @@ abstract class RoutesManager {
     Mainlayout :(context)=>MainLayout(),
     Logins :(context)=>Login(),
     Rigesters :(context)=>Register(),
+    Indebtednesss :(context)=>Indebtedness(),
     // Maps :(context)=>GoogleMaps(),
     // Chats:(context)=>ChatScreen(otherUserId: "",),
     ForgetPassword:(context)=>forgetPassword(),
